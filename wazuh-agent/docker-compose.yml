@@ -1,0 +1,26 @@
+name: wazuh-agent
+services:
+  server:
+    build:
+      context: ./server
+      args:
+        WAZUH_VERSION: 4.14.6
+      dockerfile: Dockerfile
+    hostname: server-target
+    environment:
+      WAZUH_MANAGER: wazuh.manager
+      WAZUH_AGENT_NAME: server-target
+    mem_limit: 512m
+    restart: unless-stopped
+    volumes:
+      - agent-data:/var/ossec/etc
+    networks:
+      - wazuh-network
+
+networks:
+  wazuh-network:
+    external: true
+    name: wazuh-network
+
+volumes:
+  agent-data:

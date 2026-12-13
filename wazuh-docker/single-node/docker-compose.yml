@@ -4,6 +4,8 @@ services:
     image: wazuh/wazuh-manager:4.14.6
     hostname: wazuh.manager
     restart: always
+    networks:
+      - wazuh-network
     ulimits:
       memlock:
         soft: -1
@@ -47,6 +49,8 @@ services:
     image: wazuh/wazuh-indexer:4.14.6
     hostname: wazuh.indexer
     restart: always
+    networks:
+      - wazuh-network
     ports:
       - "9200:9200"
     environment:
@@ -72,6 +76,8 @@ services:
     image: wazuh/wazuh-dashboard:4.14.6
     hostname: wazuh.dashboard
     restart: always
+    networks:
+      - wazuh-network
     ports:
       - 443:5601
     environment:
@@ -111,3 +117,8 @@ volumes:
   wazuh-indexer-data:
   wazuh-dashboard-config:
   wazuh-dashboard-custom:
+
+networks:
+  wazuh-network:
+    name: wazuh-network
+    driver: bridge
