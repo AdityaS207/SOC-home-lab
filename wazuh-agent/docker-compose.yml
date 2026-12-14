@@ -15,12 +15,18 @@ services:
     volumes:
       - agent-data:/var/ossec/etc
     networks:
-      - wazuh-network
+      wazuh-network: {}
+      attack-network:
+        aliases:
+          - server-target
 
 networks:
   wazuh-network:
     external: true
     name: wazuh-network
+  attack-network:
+    name: attack-network
+    internal: true
 
 volumes:
   agent-data:

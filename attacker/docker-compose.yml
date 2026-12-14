@@ -1,0 +1,15 @@
+name: attacker
+services:
+  attacker:
+    build:
+      context: ./attacker-kali
+      dockerfile: Dockerfile
+    hostname: attacker-kali
+    restart: unless-stopped
+    networks:
+      - attack-network
+
+networks:
+  attack-network:
+    external: true
+    name: attack-network
