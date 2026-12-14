@@ -1,4 +1,4 @@
-FROM ubuntu:22.04
+FROM ghcr.io/digininja/dvwa:latest
 ARG WAZUH_VERSION=4.14.6
 ENV DEBIAN_FRONTEND=noninteractive
 
@@ -13,6 +13,10 @@ RUN mkdir -p /var/run/sshd \
     && useradd -m -s /bin/bash labuser \
     && echo 'labuser:labpassword' | chpasswd \
     && sed -i 's/^#\?PasswordAuthentication.*/PasswordAuthentication yes/' /etc/ssh/sshd_config
+
+RUN rm -f /var/log/apache2/access.log /var/log/apache2/error.log \
+    && install -o root -g adm -m 0640 /dev/null /var/log/apache2/access.log \
+    && install -o root -g adm -m 0640 /dev/null /var/log/apache2/error.log
 
 COPY entrypoint.sh /entrypoint.sh
 RUN chmod +x /entrypoint.sh

@@ -37,7 +37,7 @@ The environment is designed for local experimentation, continuous learning, and 
 - Docker Engine with Docker Compose v2 (`docker compose`), running and accessible to your user.
 - At least 4 GB of memory available to Docker; 8 GB or more is recommended.
 - `vm.max_map_count` set to at least `262144` in the Linux environment running Docker.
-- The lab ports must be available: `443`, `9200`, `1514`, `1515`, `514/udp`, and `55000`.
+- The lab ports must be available: `443`, `9200`, `1514`, `1515`, `514/udp`, `55000`, and `4280`.
 
 ### Windows
 
@@ -64,6 +64,8 @@ bash up.sh
 ```
 
 The script generates Wazuh certificates if needed, starts the Wazuh manager/indexer/dashboard, waits for the manager and agent container, then starts the attacker container. The agent connects to both `wazuh-network` and the isolated `attack-network`; the attacker is connected only to `attack-network`. The attacker network is internal, so the attacker container cannot access the internet. Wazuh's published ports are bound to localhost, so they are not available to other computers on your LAN. Once the dashboard is ready, open [https://localhost](https://localhost). The browser may show a certificate warning because the lab uses locally generated certificates.
+
+The Wazuh agent target also runs DVWA and collects its Apache access and error logs. Open [http://localhost:4280](http://localhost:4280) from the lab host, then use DVWA's **Setup / Reset DB** page and sign in with the default `admin` / `password` credentials. Select a low security level in DVWA when you want to exercise its vulnerable features. The attacker container can reach the same target at `http://server-target`. DVWA is intentionally vulnerable; keep it confined to this local lab and do not expose port `4280` to a public or untrusted network.
 
 To stop the lab without deleting its persistent volumes, run:
 

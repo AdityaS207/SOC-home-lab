@@ -10,6 +10,10 @@ services:
     environment:
       WAZUH_MANAGER: wazuh.manager
       WAZUH_AGENT_NAME: server-target
+      DB_SERVER: db
+      DB_DATABASE: dvwa
+      DB_USER: dvwa
+      DB_PASSWORD: "p@ssw0rd"
     mem_limit: 512m
     restart: unless-stopped
     volumes:
@@ -19,6 +23,25 @@ services:
       attack-network:
         aliases:
           - server-target
+    ports:
+      - 127.0.0.1:4280:80
+    depends_on:
+      - db
+
+  db:
+    image: docker.io/library/mariadb:10
+    environment:
+      MYSQL_ROOT_PASSWORD: dvwa
+      MYSQL_DATABASE: dvwa
+      MYSQL_USER: dvwa
+      MYSQL_PASSWORD: "p@ssw0rd"
+    volumes:
+      - dvwa:/var/lib/mysql
+    networks:
+      attack-network:
+        aliases:
+          - db-target
+    restart: unless-stopped
 
 networks:
   wazuh-network:
@@ -30,3 +53,4 @@ networks:
 
 volumes:
   agent-data:
+  dvwa:
