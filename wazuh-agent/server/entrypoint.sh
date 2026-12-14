@@ -17,6 +17,13 @@ if ! grep -Fq '<location>/var/log/apache2/access.log</location>' /var/ossec/etc/
     <location>/var/log/apache2/error.log</location>\
   </localfile>' /var/ossec/etc/ossec.conf
 fi
+if ! grep -Fq '<location>/var/log/auth.log</location>' /var/ossec/etc/ossec.conf; then
+    sed -i '/<\/ossec_config>/i\
+  <localfile>\
+    <log_format>syslog</log_format>\
+    <location>/var/log/auth.log</location>\
+  </localfile>' /var/ossec/etc/ossec.conf
+fi
 touch /var/log/auth.log
 rsyslogd
 /usr/sbin/sshd
